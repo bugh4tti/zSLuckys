@@ -1,0 +1,5 @@
+settings:
+  # Si es false, un jugador no puede abrir otro lucky mientras tiene uno en animación
+  allow-multiple-animations: false
+  # Si la animación se interrumpe (muerte, reinicio), se entregan las recompensas que faltaban
+  give-rewards-on-stop: true

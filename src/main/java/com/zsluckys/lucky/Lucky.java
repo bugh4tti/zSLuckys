@@ -21,10 +21,12 @@ public class Lucky {
     public String headTexture = "";
     public int heads = 5;
     public double radius = 1.8;
-    public double height = 1.3;
+    public double height = 1.3;       // altura mientras flotan arriba
+    public double endHeight = 0.6;    // altura final (cadera) donde se rompen
     public double speed = 6.0;
-    public int spawnDelay = 20;
-    public int breakDelay = 15;
+    public int floatTime = 100;       // ticks flotando arriba antes de bajar (100 = 5s)
+    public int descendTime = 30;      // ticks que tardan en bajar a la cadera
+    public int breakDelay = 50;       // ticks entre cada rotura (50 = 2.5s)
     public String particle = "CLOUD";
     public int particleCount = 25;
     public String spawnSound = "entity.experience_orb.pickup";

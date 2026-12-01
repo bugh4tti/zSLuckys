@@ -42,3 +42,5 @@ help:
   - "&f/lucky reward remove <id> <rewardId>"
   - "&f/lucky reward list <id>"
   - "&f/lucky reload"
+  - "&f/lucky reward additem <id> <rewardId> <chance> &7(ítem de tu mano)"
+  - "&f/lucky reward setname <id> <rewardId> <nombre>"

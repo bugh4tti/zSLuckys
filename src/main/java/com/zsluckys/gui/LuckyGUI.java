@@ -69,14 +69,16 @@ public class LuckyGUI implements InventoryHolder {
                 "&7Actual: &f" + lucky.heads, "", "&8Izq: +1 | Der: -1", "&8Shift: x5"));
         inventory.setItem(12, button(Material.COMPASS, "&eRadio de giro",
                 "&7Actual: &f" + round1(lucky.radius), "", "&8Izq: +0.2 | Der: -0.2"));
-        inventory.setItem(13, button(Material.LADDER, "&eAltura",
+        inventory.setItem(13, button(Material.LADDER, "&eAltura al flotar",
                 "&7Actual: &f" + round1(lucky.height), "", "&8Izq: +0.2 | Der: -0.2"));
         inventory.setItem(14, button(Material.REPEATER, "&eVelocidad de giro",
                 "&7Actual: &f" + round1(lucky.speed), "", "&8Izq: +1 | Der: -1"));
-        inventory.setItem(15, button(Material.CLOCK, "&eTicks entre cada rotura",
-                "&7Actual: &f" + lucky.breakDelay, "", "&8Izq: +1 | Der: -1", "&8Shift: x5"));
-        inventory.setItem(16, button(Material.COMPARATOR, "&eTicks antes de la 1ra rotura",
-                "&7Actual: &f" + lucky.spawnDelay, "", "&8Izq: +1 | Der: -1", "&8Shift: x5"));
+        inventory.setItem(15, button(Material.CLOCK, "&eTiempo entre cada rotura",
+                "&7Actual: &f" + seconds(lucky.breakDelay) + "s &8(" + lucky.breakDelay + " ticks)",
+                "", "&8Izq: +0.25s | Der: -0.25s", "&8Shift: x5"));
+        inventory.setItem(16, button(Material.COMPARATOR, "&eTiempo flotando arriba",
+                "&7Actual: &f" + seconds(lucky.floatTime) + "s &8(" + lucky.floatTime + " ticks)",
+                "", "&8Izq: +0.5s | Der: -0.5s", "&8Shift: x5"));
 
         inventory.setItem(19, button(Material.PLAYER_HEAD, "&eCabeza de la animación",
                 "&7Textura: &f" + (lucky.headTexture == null || lucky.headTexture.isBlank() ? "sin definir (Steve)" : "definida"),
@@ -84,9 +86,14 @@ public class LuckyGUI implements InventoryHolder {
         inventory.setItem(20, button(Material.BLAZE_POWDER, "&ePartícula",
                 "&7Partícula: &f" + lucky.particle, "&7Cantidad: &f" + lucky.particleCount,
                 "", "&8Izq: cambiar partícula", "&8Der: +5 cantidad | Shift+Der: -5"));
+        inventory.setItem(21, button(Material.LEATHER_LEGGINGS, "&eAltura final (cadera)",
+                "&7Actual: &f" + round1(lucky.endHeight), "", "&8Izq: +0.1 | Der: -0.1", "&8Shift: x5"));
         inventory.setItem(22, button(Material.CHEST, "&eRecompensas",
                 "&7Cantidad: &f" + lucky.rewards.size(), "", "&8Click: ver la lista en el chat",
                 "&8Editar con /lucky reward add|remove"));
+        inventory.setItem(23, button(Material.FEATHER, "&eTiempo de bajada",
+                "&7Actual: &f" + seconds(lucky.descendTime) + "s &8(" + lucky.descendTime + " ticks)",
+                "", "&8Izq: +0.25s | Der: -0.25s", "&8Shift: x5"));
         inventory.setItem(24, button(Material.LIME_DYE, "&aProbar lucky",
                 "&7Inicia la animación en vos", "&c(entrega las recompensas reales)"));
         inventory.setItem(26, button(Material.BARRIER, "&cEliminar lucky",
@@ -124,11 +131,11 @@ public class LuckyGUI implements InventoryHolder {
                 saveAndRender();
             }
             case 15 -> {
-                lucky.breakDelay = clamp(lucky.breakDelay + dir(click), 1, 100);
+                lucky.breakDelay = clamp(lucky.breakDelay + dir(click) * 5, 1, 400);
                 saveAndRender();
             }
             case 16 -> {
-                lucky.spawnDelay = clamp(lucky.spawnDelay + dir(click), 0, 200);
+                lucky.floatTime = clamp(lucky.floatTime + dir(click) * 10, 0, 1200);
                 saveAndRender();
             }
             case 19 -> setHeadFromHand(player);
@@ -146,9 +153,17 @@ public class LuckyGUI implements InventoryHolder {
                 }
                 saveAndRender();
             }
+            case 21 -> {
+                lucky.endHeight = clamp(round1(lucky.endHeight + dir(click) * 0.1), -0.5, 3.0);
+                saveAndRender();
+            }
             case 22 -> {
                 player.closeInventory();
                 LuckyCommand.sendRewardList(plugin, player, lucky);
+            }
+            case 23 -> {
+                lucky.descendTime = clamp(lucky.descendTime + dir(click) * 5, 0, 400);
+                saveAndRender();
             }
             case 24 -> {
                 player.closeInventory();
@@ -217,6 +232,10 @@ public class LuckyGUI implements InventoryHolder {
 
     private double round1(double value) {
         return Math.round(value * 10.0) / 10.0;
+    }
+
+    private String seconds(int ticks) {
+        return String.valueOf(Math.round(ticks / 20.0 * 100.0) / 100.0);
     }
 
     private ItemStack button(Material material, String name, String... lore) {

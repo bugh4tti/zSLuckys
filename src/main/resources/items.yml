@@ -1,0 +1,44 @@
+# Pegá en "texture" el valor Base64 (o la URL textures.minecraft.net) de una cabeza de minecraft-heads.com
+# En comandos podés usar %player%
+luckys:
+  comun:
+    item:
+      material: PLAYER_HEAD
+      texture: ""
+      name: "#FDFF00&lL#FEFF2C&lu#FEFF58&lc#FEFF84&lk#FFFFB0&ly &7(Común)"
+      lore:
+        - "&7Click derecho para abrir"
+        - "&7Rareza: &fComún"
+    animation:
+      head-texture: ""
+      heads: 5
+      radius: 1.8
+      height: 1.3
+      speed: 6.0
+      spawn-delay: 20
+      break-delay: 15
+      particle: CLOUD
+      particle-count: 25
+      sounds:
+        spawn: "entity.experience_orb.pickup"
+        break: "entity.item.break"
+        finish: "entity.player.levelup"
+    rewards:
+      diamantes:
+        chance: 30
+        name: "&b3 Diamantes"
+        message: "&aGanaste: &f%reward%"
+        commands:
+          - "give %player% diamond 3"
+      manzanas:
+        chance: 50
+        name: "&c16 Manzanas"
+        message: "&aGanaste: &f%reward%"
+        commands:
+          - "give %player% apple 16"
+      oro:
+        chance: 20
+        name: "&e8 Lingotes de oro"
+        message: "&aGanaste: &f%reward%"
+        commands:
+          - "give %player% gold_ingot 8"

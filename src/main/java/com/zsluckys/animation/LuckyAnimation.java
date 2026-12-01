@@ -107,9 +107,25 @@ public class LuckyAnimation extends BukkitRunnable {
             }
         }
 
-        if (tick >= lucky.spawnDelay && (tick - lucky.spawnDelay) % lucky.breakDelay == 0) {
+        // Fase 3: cuando terminaron de bajar, se rompe una cada breakDelay ticks
+        int breakStart = lucky.floatTime + lucky.descendTime;
+        if (tick >= breakStart && (tick - breakStart) % lucky.breakDelay == 0) {
             breakNext();
         }
+    }
+
+    // Altura actual: arriba (fase 1) -> baja suave (fase 2) -> cadera (fase 3)
+    private double currentHeight() {
+        if (tick <= lucky.floatTime) {
+            return lucky.height;
+        }
+        int elapsed = tick - lucky.floatTime;
+        if (lucky.descendTime <= 0 || elapsed >= lucky.descendTime) {
+            return lucky.endHeight;
+        }
+        double t = (double) elapsed / lucky.descendTime;
+        t = t * t * (3 - 2 * t); // suaviza el movimiento
+        return lucky.height + (lucky.endHeight - lucky.height) * t;
     }
 
     // Posición de la cabeza i alrededor del jugador (sigue al jugador y gira)
@@ -118,7 +134,7 @@ public class LuckyAnimation extends BukkitRunnable {
         double angle = Math.toRadians(tick * lucky.speed + (360.0 / stands.length) * index);
         double x = Math.cos(angle) * lucky.radius;
         double z = Math.sin(angle) * lucky.radius;
-        double y = lucky.height + Math.sin(Math.toRadians(tick * 8 + index * 40)) * 0.15;
+        double y = currentHeight() + Math.sin(Math.toRadians(tick * 8 + index * 40)) * 0.1;
 
         Location loc = base.clone().add(x, y, z);
         loc.setYaw((float) ((tick * 10) % 360));
@@ -235,4 +251,4 @@ public class LuckyAnimation extends BukkitRunnable {
             return Particle.CLOUD;
         }
     }
-                                      }
+                }

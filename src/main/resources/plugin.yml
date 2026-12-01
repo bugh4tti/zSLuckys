@@ -1,0 +1,15 @@
+name: zSLuckys
+version: 1.0.0
+main: com.zsluckys.ZSLuckys
+api-version: '1.20'
+author: Bughatti
+description: LuckyBlocks con cabezas giratorias, partículas y sonidos
+commands:
+  lucky:
+    description: Comando principal de zSLuckys
+    aliases: [luckyblock, luckys, zsluckys]
+    usage: /lucky help
+permissions:
+  zsluckys.admin:
+    description: Permite administrar los luckys
+    default: op

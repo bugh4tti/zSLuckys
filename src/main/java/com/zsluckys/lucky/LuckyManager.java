@@ -99,11 +99,21 @@ public class LuckyManager {
             for (String rid : rs.getKeys(false)) {
                 ConfigurationSection r = rs.getConfigurationSection(rid);
                 if (r == null) continue;
+
+                // Ítems guardados tal cual (encantamientos, lore, nombre, etc.)
+                List<ItemStack> items = new ArrayList<>();
+                for (Object o : r.getList("items", new ArrayList<>())) {
+                    if (o instanceof ItemStack stack) {
+                        items.add(stack);
+                    }
+                }
+
                 l.rewards.put(rid, new Reward(
                         rid,
                         r.getDouble("chance", 1),
                         r.getString("name", rid),
                         new ArrayList<>(r.getStringList("commands")),
+                        items,
                         r.getString("message", "")
                 ));
             }
@@ -145,6 +155,7 @@ public class LuckyManager {
             yml.set(rp + "name", r.name());
             yml.set(rp + "message", r.message());
             yml.set(rp + "commands", r.commands());
+            yml.set(rp + "items", r.items());
         }
 
         try {
@@ -157,7 +168,9 @@ public class LuckyManager {
     public Lucky create(String id) {
         Lucky l = new Lucky(id.toLowerCase());
         l.rewards.put("ejemplo", new Reward("ejemplo", 100, "&b1 Diamante",
-                new ArrayList<>(List.of("give %player% diamond 1")), "&aGanaste: &f%reward%"));
+                new ArrayList<>(List.of("give %player% diamond 1")),
+                new ArrayList<>(),
+                "&aGanaste: &f%reward%"));
         luckys.put(l.id, l);
         save(l);
         return l;
@@ -283,4 +296,4 @@ public class LuckyManager {
         }
         return null;
     }
-}
+            }

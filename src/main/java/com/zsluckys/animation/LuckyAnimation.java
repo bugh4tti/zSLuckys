@@ -176,12 +176,20 @@ public class LuckyAnimation extends BukkitRunnable {
     private void giveReward(Reward reward) {
         if (reward == null) return;
 
+        // Comandos
         for (String command : reward.commands()) {
             String cmd = command.replace("%player%", player.getName());
             if (cmd.startsWith("/")) {
                 cmd = cmd.substring(1);
             }
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), cmd);
+        }
+
+        // Ítems guardados (se entrega una copia exacta; si no entra, cae al piso)
+        for (ItemStack item : reward.items()) {
+            for (ItemStack left : player.getInventory().addItem(item.clone()).values()) {
+                player.getWorld().dropItemNaturally(player.getLocation(), left);
+            }
         }
 
         if (reward.message() != null && !reward.message().isBlank()) {
@@ -251,4 +259,4 @@ public class LuckyAnimation extends BukkitRunnable {
             return Particle.CLOUD;
         }
     }
-                }
+            }

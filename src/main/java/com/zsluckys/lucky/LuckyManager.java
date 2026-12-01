@@ -82,9 +82,11 @@ public class LuckyManager {
             l.heads = Math.max(1, an.getInt("heads", 5));
             l.radius = an.getDouble("radius", 1.8);
             l.height = an.getDouble("height", 1.3);
+            l.endHeight = an.getDouble("end-height", 0.6);
             l.speed = an.getDouble("speed", 6.0);
-            l.spawnDelay = Math.max(0, an.getInt("spawn-delay", 20));
-            l.breakDelay = Math.max(1, an.getInt("break-delay", 15));
+            l.floatTime = Math.max(0, an.getInt("float-time", 100));
+            l.descendTime = Math.max(0, an.getInt("descend-time", 30));
+            l.breakDelay = Math.max(1, an.getInt("break-delay", 50));
             l.particle = an.getString("particle", "CLOUD");
             l.particleCount = Math.max(0, an.getInt("particle-count", 25));
             l.spawnSound = an.getString("sounds.spawn", l.spawnSound);
@@ -124,9 +126,12 @@ public class LuckyManager {
         yml.set(p + "animation.heads", l.heads);
         yml.set(p + "animation.radius", l.radius);
         yml.set(p + "animation.height", l.height);
+        yml.set(p + "animation.end-height", l.endHeight);
         yml.set(p + "animation.speed", l.speed);
-        yml.set(p + "animation.spawn-delay", l.spawnDelay);
+        yml.set(p + "animation.float-time", l.floatTime);
+        yml.set(p + "animation.descend-time", l.descendTime);
         yml.set(p + "animation.break-delay", l.breakDelay);
+        yml.set(p + "animation.spawn-delay", null); // clave vieja, ya no se usa
         yml.set(p + "animation.particle", l.particle);
         yml.set(p + "animation.particle-count", l.particleCount);
         yml.set(p + "animation.sounds.spawn", l.spawnSound);
@@ -278,4 +283,4 @@ public class LuckyManager {
         }
         return null;
     }
-              }
+}
